@@ -5,6 +5,7 @@ require_once "core/config.php";
 require_once "core/router.php";
 require_once "core/controller.php";
 require_once "core/session_handler.php";
+require_once "core/upload.php";
 
 class App
 {

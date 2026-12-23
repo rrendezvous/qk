@@ -136,15 +136,14 @@ class JobsController
         }
 
         $uploadDir = 'uploads/';
-        $fileName = 'pay_' . $job_id . '_' . time() . '_' . basename($_FILES['proof']['name']);
-        $targetPath = $uploadDir . $fileName;
+        $fileName = save_image_upload($_FILES['proof'], $uploadDir, 'pay_' . (int)$job_id . '_');
 
-        if (move_uploaded_file($_FILES['proof']['tmp_name'], $targetPath)) {
+        if ($fileName !== null) {
             $stmt = $pdo->prepare("UPDATE jobs SET status = 'payment_verification', payment_proof = ? WHERE id = ? AND employer_id = ?");
             $stmt->execute([$fileName, $job_id, $_SESSION['user_id']]);
             echo json_encode(['status' => 'true', 'file' => $fileName]);
         } else {
-            echo json_encode(['status' => 'false', 'message' => 'Upload failed']);
+            echo json_encode(['status' => 'false', 'message' => 'Please upload a JPG, PNG or WebP image under 5 MB.']);
         }
     }
 

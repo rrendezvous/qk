@@ -131,10 +131,9 @@ class UserController
         $user_id = $_SESSION['user_id'];
         $uploadDir = 'uploads/';
         
-        $fileName = $user_id . '_' . time() . '_' . basename($_FILES['document']['name']);
-        $targetPath = $uploadDir . $fileName;
+        $fileName = save_image_upload($_FILES['document'], $uploadDir, (int)$user_id . '_');
 
-        if (move_uploaded_file($_FILES['document']['tmp_name'], $targetPath)) {
+        if ($fileName !== null) {
             // Auto-verify the user immediately
             $stmt = $pdo->prepare("UPDATE users SET verification_status = 'verified', verification_file = ? WHERE id = ?");
             $stmt->execute([$fileName, $user_id]);
@@ -143,7 +142,7 @@ class UserController
             
             echo json_encode(['status' => 'true', 'message' => 'Verification Successful!']);
         } else {
-            echo json_encode(['status' => 'false', 'message' => 'Upload failed.']);
+            echo json_encode(['status' => 'false', 'message' => 'Please upload a JPG, PNG or WebP image under 5 MB.']);
         }
     }
     
