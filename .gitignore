@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Files uploaded by users
+uploads/*
+!uploads/.htaccess
