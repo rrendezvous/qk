@@ -1,0 +1,6 @@
+# Serve images only, and do not list the folder.
+Options -Indexes
+Require all denied
+<FilesMatch "\.(?i:jpe?g|png|webp)$">
+    Require all granted
+</FilesMatch>
